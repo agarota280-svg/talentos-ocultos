@@ -1,0 +1,36 @@
+
+import Link from "next/link";
+import Header from "@/components/Header";
+
+export default function Inscricoes() {
+  return (
+    <main>
+      <Header />
+
+      <section style={{ padding: "45px 6%" }}>
+        <h1 style={{ color: "#713653", fontSize: "32px" }}>
+          Minhas inscrições
+        </h1>
+
+        <p style={{ margin: "15px 0", color: "#777" }}>
+          Aqui você poderá acompanhar as oportunidades nas quais se inscreveu.
+        </p>
+
+        <div style={{
+          padding: "25px",
+          background: "#f8e8f0",
+          borderRadius: "15px",
+          marginTop: "25px"
+        }}>
+          <h2>Nenhuma inscrição por enquanto</h2>
+          <p style={{ margin: "12px 0" }}>
+            Que tal encontrar uma oportunidade?
+          </p>
+          <Link href="/oportunidades" style={{ color: "#9b4775" }}>
+            Explorar oportunidades →
+          </Link>
+        </div>
+      </section>
+    </main>
+  );
+}
