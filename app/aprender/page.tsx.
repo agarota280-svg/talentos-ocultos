@@ -1,0 +1,62 @@
+
+import Header from "@/components/Header";
+
+const cursos = [
+  {
+    titulo: "Introdução à tecnologia",
+    descricao: "Conheça o mundo digital e suas possibilidades.",
+    categoria: "Tecnologia"
+  },
+  {
+    titulo: "Como preparar um currículo",
+    descricao: "Aprenda a apresentar suas experiências e habilidades.",
+    categoria: "Carreira"
+  },
+  {
+    titulo: "Comunicação e criatividade",
+    descricao: "Desenvolva sua expressão e criatividade.",
+    categoria: "Desenvolvimento pessoal"
+  }
+];
+
+export default function Aprender() {
+  return (
+    <main>
+      <Header />
+
+      <section style={{ padding: "45px 6%" }}>
+        <h1 style={{ fontSize: "35px", color: "#713653" }}>
+          Espaço de aprendizagem
+        </h1>
+
+        <p style={{ margin: "15px 0 30px", color: "#777" }}>
+          Aprenda, desenvolva habilidades e descubra novos talentos.
+        </p>
+
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+          gap: "20px"
+        }}>
+          {cursos.map((curso) => (
+            <article key={curso.titulo} style={{
+              padding: "25px",
+              background: "#f8e8f0",
+              borderRadius: "16px"
+            }}>
+              <span style={{ color: "#9b4775", fontWeight: "bold" }}>
+                {curso.categoria}
+              </span>
+
+              <h2 style={{ margin: "15px 0" }}>
+                {curso.titulo}
+              </h2>
+
+              <p>{curso.descricao}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}
