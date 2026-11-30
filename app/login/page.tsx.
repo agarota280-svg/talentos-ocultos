@@ -1,0 +1,114 @@
+
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import Header from "@/components/Header";
+import { supabase } from "@/lib/supabase";
+
+export default function Login() {
+  const [email, setEmail] = useState("");
+  const [senha, setSenha] = useState("");
+  const [mensagem, setMensagem] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  async function entrar(e: React.FormEvent) {
+    e.preventDefault();
+    setLoading(true);
+    setMensagem("");
+
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password: senha
+    });
+
+    if (error) {
+      setMensagem("Não foi possível entrar. Confira seu e-mail e senha.");
+    } else {
+      window.location.href = "/painel";
+    }
+
+    setLoading(false);
+  }
+
+  return (
+    <main>
+      <Header />
+
+      <section style={{
+        maxWidth: "450px",
+        margin: "55px auto",
+        padding: "30px",
+        background: "#fff",
+        borderRadius: "18px"
+      }}>
+        <h1 style={{ color: "#713653", marginBottom: "12px" }}>
+          Bem-vinda de volta!
+        </h1>
+
+        <p style={{ color: "#777", marginBottom: "25px" }}>
+          Entre na sua conta do Talentos Ocultos.
+        </p>
+
+        <form onSubmit={entrar}>
+          <label>E-mail</label>
+          <input
+            required
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Seu e-mail"
+            style={estilo}
+          />
+
+          <label>Senha</label>
+          <input
+            required
+            type="password"
+            value={senha}
+            onChange={(e) => setSenha(e.target.value)}
+            placeholder="Sua senha"
+            style={estilo}
+          />
+
+          <button disabled={loading} style={botao}>
+            {loading ? "Entrando..." : "Entrar"}
+          </button>
+        </form>
+
+        {mensagem && (
+          <p style={{ color: "#a33", marginTop: "15px" }}>
+            {mensagem}
+          </p>
+        )}
+
+        <p style={{ marginTop: "22px" }}>
+          Ainda não tem conta?{" "}
+          <Link href="/cadastro" style={{ color: "#9b4775" }}>
+            Cadastre-se
+          </Link>
+        </p>
+      </section>
+    </main>
+  );
+}
+
+const estilo = {
+  display: "block",
+  width: "100%",
+  padding: "13px",
+  margin: "8px 0 18px",
+  border: "1px solid #ddd",
+  borderRadius: "10px"
+};
+
+const botao = {
+  width: "100%",
+  padding: "15px",
+  background: "#9b4775",
+  color: "#fff",
+  border: "none",
+  borderRadius: "10px",
+  fontWeight: "bold",
+  cursor: "pointer"
+};
