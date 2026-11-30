@@ -1,0 +1,77 @@
+
+"use client";
+
+import { useState } from "react";
+import Header from "@/components/Header";
+import { supabase } from "@/lib/supabase";
+
+export default function Perfil() {
+  const [nome, setNome] = useState("");
+  const [habilidades, setHabilidades] = useState("");
+  const [mensagem, setMensagem] = useState("");
+
+  async function salvar(e: React.FormEvent) {
+    e.preventDefault();
+
+    const { error } = await supabase.auth.updateUser({
+      data: {
+        full_name: nome,
+        habilidades: habilidades
+      }
+    });
+
+    setMensagem(error ? "Erro ao salvar perfil." : "Perfil atualizado!");
+  }
+
+  return (
+    <main>
+      <Header />
+
+      <section style={{ maxWidth: "550px", margin: "45px auto", padding: "25px" }}>
+        <h1 style={{ color: "#713653", marginBottom: "20px" }}>
+          Meu perfil
+        </h1>
+
+        <form onSubmit={salvar}>
+          <label>Nome completo</label>
+          <input
+            required
+            value={nome}
+            onChange={(e) => setNome(e.target.value)}
+            placeholder="Seu nome"
+            style={estilo}
+          />
+
+          <label>Minhas habilidades e talentos</label>
+          <textarea
+            value={habilidades}
+            onChange={(e) => setHabilidades(e.target.value)}
+            placeholder="Conte o que você sabe fazer..."
+            style={{ ...estilo, minHeight: "130px" }}
+          />
+
+          <button style={botao}>Salvar perfil</button>
+        </form>
+
+        {mensagem && <p style={{ marginTop: "15px" }}>{mensagem}</p>}
+      </section>
+    </main>
+  );
+}
+
+const estilo = {
+  display: "block",
+  width: "100%",
+  padding: "13px",
+  margin: "10px 0 20px",
+  border: "1px solid #ddd",
+  borderRadius: "10px"
+};
+
+const botao = {
+  padding: "14px 24px",
+  background: "#9b4775",
+  color: "#fff",
+  border: "none",
+  borderRadius: "10px"
+};
