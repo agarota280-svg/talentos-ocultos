@@ -1,0 +1,54 @@
+
+import Link from "next/link";
+import Header from "@/components/Header";
+
+export default function Painel() {
+  return (
+    <main>
+      <Header />
+
+      <section style={{
+        padding: "45px 6%",
+        maxWidth: "1000px",
+        margin: "auto"
+      }}>
+        <h1 style={{ color: "#713653", fontSize: "34px" }}>
+          Meu painel
+        </h1>
+
+        <p style={{ margin: "12px 0 30px", color: "#777" }}>
+          Bem-vinda ao seu espaço no Talentos Ocultos!
+        </p>
+
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+          gap: "20px"
+        }}>
+          <Link href="/painel/perfil" style={card}>
+            <h2>Meu perfil</h2>
+            <p>Atualize suas informações e habilidades.</p>
+          </Link>
+
+          <Link href="/painel/inscricoes" style={card}>
+            <h2>Minhas inscrições</h2>
+            <p>Acompanhe suas oportunidades.</p>
+          </Link>
+
+          <Link href="/oportunidades" style={card}>
+            <h2>Explorar oportunidades</h2>
+            <p>Descubra novas possibilidades.</p>
+          </Link>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+const card = {
+  display: "block",
+  padding: "25px",
+  background: "#f8e8f0",
+  borderRadius: "16px",
+  color: "#713653"
+};
