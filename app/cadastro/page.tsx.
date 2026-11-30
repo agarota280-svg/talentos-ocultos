@@ -1,0 +1,125 @@
+
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import Header from "@/components/Header";
+import { supabase } from "@/lib/supabase";
+
+export default function Cadastro() {
+  const [nome, setNome] = useState("");
+  const [email, setEmail] = useState("");
+  const [senha, setSenha] = useState("");
+  const [mensagem, setMensagem] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  async function cadastrar(e: React.FormEvent) {
+    e.preventDefault();
+    setLoading(true);
+    setMensagem("");
+
+    const { error } = await supabase.auth.signUp({
+      email,
+      password: senha,
+      options: {
+        data: { full_name: nome }
+      }
+    });
+
+    if (error) {
+      setMensagem(error.message);
+    } else {
+      setMensagem("Cadastro realizado! Confira seu e-mail para confirmar a conta.");
+    }
+
+    setLoading(false);
+  }
+
+  return (
+    <main>
+      <Header />
+
+      <section style={{
+        maxWidth: "480px",
+        margin: "50px auto",
+        padding: "30px",
+        background: "#fff",
+        borderRadius: "18px"
+      }}>
+        <h1 style={{ color: "#713653", marginBottom: "12px" }}>
+          Crie sua conta
+        </h1>
+
+        <p style={{ marginBottom: "25px", color: "#777" }}>
+          Seu talento merece novas oportunidades.
+        </p>
+
+        <form onSubmit={cadastrar}>
+          <label>Nome completo</label>
+          <input
+            required
+            value={nome}
+            onChange={(e) => setNome(e.target.value)}
+            placeholder="Seu nome"
+            style={estilo}
+          />
+
+          <label>E-mail</label>
+          <input
+            required
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="seuemail@email.com"
+            style={estilo}
+          />
+
+          <label>Senha</label>
+          <input
+            required
+            type="password"
+            minLength={6}
+            value={senha}
+            onChange={(e) => setSenha(e.target.value)}
+            placeholder="Mínimo de 6 caracteres"
+            style={estilo}
+          />
+
+          <button disabled={loading} style={botao}>
+            {loading ? "Criando conta..." : "Cadastrar"}
+          </button>
+        </form>
+
+        {mensagem && (
+          <p style={{ marginTop: "18px" }}>{mensagem}</p>
+        )}
+
+        <p style={{ marginTop: "22px" }}>
+          Já tem conta? <Link href="/login" style={{ color: "#9b4775" }}>
+            Entrar
+          </Link>
+        </p>
+      </section>
+    </main>
+  );
+}
+
+const estilo = {
+  display: "block",
+  width: "100%",
+  padding: "13px",
+  margin: "8px 0 18px",
+  border: "1px solid #ddd",
+  borderRadius: "10px"
+};
+
+const botao = {
+  width: "100%",
+  padding: "15px",
+  background: "#9b4775",
+  color: "#fff",
+  border: "none",
+  borderRadius: "10px",
+  fontWeight: "bold",
+  cursor: "pointer"
+};
