@@ -1,0 +1,117 @@
+
+import Link from "next/link";
+import Header from "@/components/Header";
+
+const opportunities: Record<string, any> = {
+  "1": {
+    title: "Jovem Aprendiz",
+    category: "Emprego",
+    location: "São Paulo",
+    mode: "Presencial",
+    description: "Uma oportunidade para iniciar sua carreira profissional, desenvolver habilidades e adquirir experiência.",
+    compensation: "Bolsa a combinar"
+  },
+  "2": {
+    title: "Concurso de Arte",
+    category: "Arte",
+    location: "Online",
+    mode: "Remoto",
+    description: "Mostre sua criatividade e compartilhe seu talento artístico.",
+    compensation: "Premiação"
+  },
+  "3": {
+    title: "Curso de Tecnologia",
+    category: "Educação",
+    location: "Online",
+    mode: "Remoto",
+    description: "Aprenda novas habilidades e desenvolva seu potencial.",
+    compensation: "Gratuito"
+  },
+  "4": {
+    title: "Projeto de Fotografia",
+    category: "Arte",
+    location: "Piracicaba",
+    mode: "Presencial",
+    description: "Compartilhe seu olhar artístico e participe de um projeto criativo.",
+    compensation: "A consultar"
+  }
+};
+
+export default async function OpportunityDetails({
+  params
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const opportunity = opportunities[id];
+
+  if (!opportunity) {
+    return (
+      <main>
+        <Header />
+        <section style={{ padding: "50px 6%" }}>
+          <h1>Oportunidade não encontrada.</h1>
+          <Link href="/oportunidades">Voltar</Link>
+        </section>
+      </main>
+    );
+  }
+
+  return (
+    <main>
+      <Header />
+
+      <section style={{
+        padding: "55px 7%",
+        maxWidth: "850px",
+        margin: "auto"
+      }}>
+        <Link href="/oportunidades" style={{ color: "#9b4775" }}>
+          ← Voltar às oportunidades
+        </Link>
+
+        <p style={{
+          marginTop: "35px",
+          color: "#9b4775",
+          fontWeight: "bold"
+        }}>
+          {opportunity.category}
+        </p>
+
+        <h1 style={{
+          fontSize: "38px",
+          margin: "15px 0"
+        }}>
+          {opportunity.title}
+        </h1>
+
+        <p style={{ color: "#777", marginBottom: "25px" }}>
+          {opportunity.location} · {opportunity.mode}
+        </p>
+
+        <h2 style={{ marginBottom: "12px" }}>
+          Sobre a oportunidade
+        </h2>
+
+        <p style={{ lineHeight: "1.8" }}>
+          {opportunity.description}
+        </p>
+
+        <p style={{ marginTop: "20px" }}>
+          <strong>Remuneração:</strong> {opportunity.compensation}
+        </p>
+
+        <Link href="/cadastro" style={{
+          display: "inline-block",
+          marginTop: "30px",
+          background: "#9b4775",
+          color: "#fff",
+          padding: "15px 25px",
+          borderRadius: "12px"
+        }}>
+          Quero me cadastrar
+        </Link>
+      </section>
+    </main>
+  );
+}
